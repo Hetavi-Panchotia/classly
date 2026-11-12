@@ -81,9 +81,36 @@ const validateProfileUpdate = (req, res, next) => {
   next();
 };
 
+/**
+ * Validate Subject Payload
+ */
+const validateSubject = (req, res, next) => {
+  const { subjectName, subjectCode, color } = req.body;
+  const errors = [];
+
+  if (!subjectName || typeof subjectName !== 'string' || subjectName.trim().length === 0) {
+    errors.push('Subject name is required');
+  }
+
+  if (!subjectCode || typeof subjectCode !== 'string' || subjectCode.trim().length === 0) {
+    errors.push('Subject code is required');
+  }
+
+  if (color && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(color)) {
+    errors.push('Color must be a valid hex color code (e.g. #6C5CE7)');
+  }
+
+  if (errors.length > 0) {
+    return errorResponse(res, 400, 'Validation failed', errors);
+  }
+
+  next();
+};
+
 module.exports = {
   validateRegister,
   validateLogin,
   validateProfileUpdate,
+  validateSubject,
 };
 
