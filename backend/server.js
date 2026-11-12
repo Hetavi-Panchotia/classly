@@ -43,9 +43,12 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Placeholder for feature routes (will be plugged in during subsequent chunks)
-// app.use('/api/auth', authRoutes);
-// app.use('/api/users', userRoutes);
+// Feature Routes
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 // app.use('/api/subjects', subjectRoutes);
 // app.use('/api/assignments', assignmentRoutes);
 // app.use('/api/attendance', attendanceRoutes);
