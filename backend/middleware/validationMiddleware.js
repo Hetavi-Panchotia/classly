@@ -142,11 +142,52 @@ const validateAssignment = (req, res, next) => {
   next();
 };
 
+/**
+ * Validate Attendance Payload
+ */
+const validateAttendance = (req, res, next) => {
+  const { subjectId, status, date, location } = req.body;
+  const errors = [];
+
+  // Validate subjectId format
+  if (!subjectId || !/^[0-9a-fA-F]{24}$/.test(subjectId)) {
+    errors.push('A valid associated subject ID is required');
+  }
+
+  // Validate status
+  if (!status || !['Present', 'Absent'].includes(status)) {
+    errors.push('Attendance status must be Present or Absent');
+  }
+
+  // Validate date if provided
+  if (date && isNaN(Date.parse(date))) {
+    errors.push('Please provide a valid attendance date');
+  }
+
+  // Validate optional GPS coordinates
+  if (location) {
+    const { latitude, longitude } = location;
+    if (latitude !== undefined && (typeof latitude !== 'number' || latitude < -90 || latitude > 90)) {
+      errors.push('Latitude must be a valid number between -90 and 90');
+    }
+    if (longitude !== undefined && (typeof longitude !== 'number' || longitude < -180 || longitude > 180)) {
+      errors.push('Longitude must be a valid number between -180 and 180');
+    }
+  }
+
+  if (errors.length > 0) {
+    return errorResponse(res, 400, 'Validation failed', errors);
+  }
+
+  next();
+};
+
 module.exports = {
   validateRegister,
   validateLogin,
   validateProfileUpdate,
   validateSubject,
   validateAssignment,
+  validateAttendance,
 };
 
