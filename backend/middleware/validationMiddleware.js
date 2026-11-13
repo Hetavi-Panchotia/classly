@@ -107,10 +107,46 @@ const validateSubject = (req, res, next) => {
   next();
 };
 
+/**
+ * Validate Assignment Payload
+ */
+const validateAssignment = (req, res, next) => {
+  const { title, subjectId, dueDate, priority, status } = req.body;
+  const errors = [];
+
+  if (!title || typeof title !== 'string' || title.trim().length === 0) {
+    errors.push('Assignment title is required');
+  }
+
+  // Validate subjectId format (MongoDB ObjectId is a 24-character hex string)
+  if (!subjectId || !/^[0-9a-fA-F]{24}$/.test(subjectId)) {
+    errors.push('A valid associated subject ID is required');
+  }
+
+  if (!dueDate || isNaN(Date.parse(dueDate))) {
+    errors.push('A valid due date is required');
+  }
+
+  if (priority && !['Low', 'Medium', 'High'].includes(priority)) {
+    errors.push('Priority must be Low, Medium, or High');
+  }
+
+  if (status && !['Pending', 'Completed', 'Overdue'].includes(status)) {
+    errors.push('Status must be Pending, Completed, or Overdue');
+  }
+
+  if (errors.length > 0) {
+    return errorResponse(res, 400, 'Validation failed', errors);
+  }
+
+  next();
+};
+
 module.exports = {
   validateRegister,
   validateLogin,
   validateProfileUpdate,
   validateSubject,
+  validateAssignment,
 };
 

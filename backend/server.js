@@ -47,11 +47,12 @@ app.get('/api/health', (req, res) => {
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const subjectRoutes = require('./routes/subjectRoutes');
+const assignmentRoutes = require('./routes/assignmentRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/subjects', subjectRoutes);
-// app.use('/api/assignments', assignmentRoutes);
+app.use('/api/assignments', assignmentRoutes);
 // app.use('/api/attendance', attendanceRoutes);
 // app.use('/api/dashboard', dashboardRoutes);
 
