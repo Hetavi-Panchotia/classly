@@ -10,7 +10,17 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Configure the backend URL (optional for local development)
+
+   Set `EXPO_PUBLIC_API_URL` in `mobile/.env` to your deployed backend URL, for example:
+
+   ```env
+   EXPO_PUBLIC_API_URL=https://your-backend.example.com
+   ```
+
+   Leave it empty to use the automatic local development URL. Restart Expo after changing this value.
+
+3. Start the app
 
    ```bash
    npx expo start

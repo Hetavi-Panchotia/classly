@@ -16,6 +16,7 @@
     },
     "ios": {
       "supportsTablet": false,
+      "bundleIdentifier": "com.classly.app",
       "infoPlist": {
         "NSCameraUsageDescription": "Classly needs access to your camera to take a profile picture.",
         "NSPhotoLibraryUsageDescription": "Classly needs access to your photo library to select a profile picture.",
@@ -24,6 +25,7 @@
       }
     },
     "android": {
+      "package": "com.classly.app",
       "adaptiveIcon": {
         "backgroundColor": "#F7F5FC",
         "foregroundImage": "./assets/images/android-icon-foreground.png"

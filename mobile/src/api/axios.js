@@ -6,8 +6,9 @@ import * as SecureStore from 'expo-secure-store';
 export const AUTH_TOKEN_KEY = 'authToken';
 
 const resolveBaseUrl = () => {
-  if (process.env.EXPO_PUBLIC_API_URL) {
-    return process.env.EXPO_PUBLIC_API_URL.replace(/\/+$/, '');
+  const configuredUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/+$/, '');
   }
 
   // Derive Metro dev host IP so physical devices on LAN connect automatically
@@ -34,7 +35,7 @@ export const API_BASE_URL = resolveBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 45000, // Allow time for Render free-tier cold starts
   headers: {
     'Content-Type': 'application/json',
   },
