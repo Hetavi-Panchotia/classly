@@ -2,16 +2,19 @@
 node_modules/
 backend/node_modules/
 projectt/node_modules/
+mobile/node_modules/
 
 # Environment Variables
 .env
 backend/.env
 projectt/.env
+mobile/.env
 *.env.local
 
 # Expo & Mobile
 .expo/
 projectt/.expo/
+mobile/.expo/
 dist/
 web-build/
 

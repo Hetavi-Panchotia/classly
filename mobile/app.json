@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Classly",
+    "slug": "classly",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "classly",
+    "userInterfaceStyle": "light",
+    "primaryColor": "#6C5CE7",
+    "backgroundColor": "#F7F5FC",
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F5FC"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Classly needs access to your camera to take a profile picture.",
+        "NSPhotoLibraryUsageDescription": "Classly needs access to your photo library to select a profile picture.",
+        "NSLocationWhenInUseUsageDescription": "Classly uses your location to record attendance coordinates when you mark attendance.",
+        "NSFaceIDUsageDescription": "Classly uses Face ID to securely unlock your student session."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F5FC",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#6C5CE7"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you set your profile photo."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Classly requires location access to record GPS coordinates when marking attendance."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Classly to use Face ID to unlock your session."
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}
