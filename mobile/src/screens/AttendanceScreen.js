@@ -376,7 +376,7 @@ export const AttendanceScreen = () => {
                   loading={markMutation.isPending && pendingStatus === 'Present'}
                   disabled={markMutation.isPending}
                   icon={<Ionicons name="checkmark-circle-outline" size={18} color={colors.white} />}
-                  style={[styles.markActionBtn, styles.presentBtn]}
+                  style={styles.markActionBtn}
                 />
                 <AppButton
                   title="Mark Absent"
@@ -828,7 +828,6 @@ const styles = StyleSheet.create({
   markActionBtn: {
     flex: 1,
   },
-  presentBtn: {},
   absentBtn: {
     borderColor: '#F3C7CD',
   },

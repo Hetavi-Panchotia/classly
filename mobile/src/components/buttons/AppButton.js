@@ -94,7 +94,7 @@ export const AppButton = ({
           />
         ) : (
           <>
-            {icon && iconPosition === 'left' ? <>{icon}</> : null}
+            {icon && iconPosition === 'left' ? icon : null}
             <Text
               style={[
                 styles.baseText,
@@ -107,7 +107,7 @@ export const AppButton = ({
             >
               {title}
             </Text>
-            {icon && iconPosition === 'right' ? <>{icon}</> : null}
+            {icon && iconPosition === 'right' ? icon : null}
           </>
         )}
       </Pressable>

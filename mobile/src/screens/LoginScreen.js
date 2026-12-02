@@ -83,18 +83,9 @@ export const LoginScreen = ({ navigation }) => {
     }
   };
 
-  const handleEmailChange = (text) => {
-    setEmail(text);
-    if (fieldErrors.email) {
-      setFieldErrors((prev) => ({ ...prev, email: undefined }));
-    }
-    if (apiError) setApiError('');
-  };
-
-  const handlePasswordChange = (text) => {
-    setPassword(text);
-    if (fieldErrors.password) {
-      setFieldErrors((prev) => ({ ...prev, password: undefined }));
+  const clearFieldError = (field) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
     }
     if (apiError) setApiError('');
   };
@@ -145,7 +136,10 @@ export const LoginScreen = ({ navigation }) => {
               <AppInput
                 label="Email Address"
                 value={email}
-                onChangeText={handleEmailChange}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  clearFieldError('email');
+                }}
                 placeholder="student@university.edu"
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -158,7 +152,10 @@ export const LoginScreen = ({ navigation }) => {
               <AppInput
                 label="Password"
                 value={password}
-                onChangeText={handlePasswordChange}
+                onChangeText={(text) => {
+                  setPassword(text);
+                  clearFieldError('password');
+                }}
                 placeholder="Enter your password"
                 secureTextEntry
                 returnKeyType="done"

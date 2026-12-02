@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, typography, radius, spacing } from '../../theme';
+import { colors, typography, spacing } from '../../theme';
 import AppButton from '../buttons/AppButton';
 
 export const EmptyState = ({

@@ -3,8 +3,6 @@
  * Subtle, elegant elevation for cards and buttons
  */
 
-import colors from './colors';
-
 export const shadows = {
   none: {
     shadowColor: 'transparent',
