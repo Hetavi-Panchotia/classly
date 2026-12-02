@@ -1,14 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../api/axios';
 
-// Fetch dashboard data from the backend
+export const DASHBOARD_QUERY_KEY = ['dashboard'];
+
 export const useDashboard = () => {
-  return useQuery(['dashboard'], async () => {
-    const { data } = await api.get('/api/dashboard');
-    return data;
-  }, {
-    staleTime: 1000 * 60, // 1 minute
+  return useQuery({
+    queryKey: DASHBOARD_QUERY_KEY,
+    queryFn: async () => {
+      const { data } = await api.get('/api/dashboard');
+      return data?.data || data;
+    },
+    staleTime: 1000 * 60,
     retry: 1,
   });
 };
 
+export default useDashboard;
