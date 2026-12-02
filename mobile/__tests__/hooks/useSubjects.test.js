@@ -1,4 +1,4 @@
-import { renderHook, act } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react-hooks';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import axios from '../../src/api/axios';
 import { useSubjects } from '../../src/hooks/useSubjects';
@@ -16,15 +16,15 @@ const createWrapper = () => {
 
 describe('useSubjects hook', () => {
   it('fetches subjects successfully', async () => {
-    const mockData = [{ id: 1, name: 'Math' }];
-    (axios.get).mockResolvedValueOnce({ data: mockData });
+    const mockSubjects = [{ _id: '1', subjectName: 'Mathematics', subjectCode: 'MATH101' }];
+    axios.get.mockResolvedValueOnce({ data: { success: true, data: { subjects: mockSubjects } } });
 
     const { result, waitFor } = renderHook(() => useSubjects(), {
       wrapper: createWrapper(),
     });
 
     await waitFor(() => result.current.isSuccess);
-    expect(result.current.data).toEqual(mockData);
+    expect(result.current.data).toEqual(mockSubjects);
     expect(axios.get).toHaveBeenCalledWith('/api/subjects');
   });
 });
