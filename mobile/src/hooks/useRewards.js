@@ -31,3 +31,4 @@ export const useRewardsSummary = () => {
 };
 
 export default useRewardsSummary;
+

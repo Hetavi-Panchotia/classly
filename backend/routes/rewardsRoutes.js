@@ -14,3 +14,4 @@ router.get('/history', getRewardsHistory);
 router.get('/badges', getBadges);
 
 module.exports = router;
+

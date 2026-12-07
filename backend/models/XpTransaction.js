@@ -56,3 +56,4 @@ xpTransactionSchema.index({ userId: 1, completedAt: -1 });
 const XpTransaction = mongoose.model('XpTransaction', xpTransactionSchema);
 
 module.exports = XpTransaction;
+

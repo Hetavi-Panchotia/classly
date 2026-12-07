@@ -111,3 +111,4 @@ module.exports = {
   BADGES,
   evaluateUserBadges,
 };
+
