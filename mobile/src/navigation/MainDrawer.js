@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { MainTabs } from './MainTabs';
 import ShareAssignmentsScreen from '../screens/ShareAssignmentsScreen';
+import FocusTimerScreen from '../screens/FocusTimerScreen';
 import { AuthContext } from '../context/AuthContext';
 import { colors, spacing, typography, radius, fontFamilies } from '../theme';
 
@@ -118,6 +119,12 @@ const CustomDrawerContent = (props) => {
           focused={activeRouteName === 'ShareAssignments'}
           onPress={() => navigateTo('ShareAssignments')}
         />
+        <DrawerItemButton
+          label="Focus Timer"
+          iconName={activeRouteName === 'FocusTimer' ? 'timer' : 'timer-outline'}
+          focused={activeRouteName === 'FocusTimer'}
+          onPress={() => navigateTo('FocusTimer')}
+        />
       </DrawerContentScrollView>
 
       <View style={styles.drawerFooter}>
@@ -142,6 +149,7 @@ export const MainDrawer = () => (
   >
     <Drawer.Screen name="MainTabs" component={MainTabs} />
     <Drawer.Screen name="ShareAssignments" component={ShareAssignmentsScreen} />
+    <Drawer.Screen name="FocusTimer" component={FocusTimerScreen} />
   </Drawer.Navigator>
 );
 

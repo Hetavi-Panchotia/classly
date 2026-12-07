@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
 let handlerConfigured = false;
+let permissionAskedThisSession = false;
 
 export const configureNotifications = () => {
   if (handlerConfigured) return;
@@ -20,7 +21,7 @@ export const configureNotifications = () => {
   }
 };
 
-export const ensureNotificationPermission = async () => {
+export const ensureNotificationPermission = async ({ askIfUndetermined = true } = {}) => {
   try {
     configureNotifications();
     if (Platform.OS === 'android') {
@@ -30,13 +31,24 @@ export const ensureNotificationPermission = async () => {
         vibrationPattern: [0, 250, 250, 250],
         lightColor: '#6C5CE7',
       });
+      await Notifications.setNotificationChannelAsync('classly-focus', {
+        name: 'Focus Timer',
+        importance: Notifications.AndroidImportance.HIGH,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#6C5CE7',
+      });
     }
 
-    const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    const { status: existingStatus, canAskAgain } = await Notifications.getPermissionsAsync();
     if (existingStatus === 'granted') {
       return true;
     }
 
+    if (!askIfUndetermined || permissionAskedThisSession || canAskAgain === false) {
+      return false;
+    }
+
+    permissionAskedThisSession = true;
     const { status } = await Notifications.requestPermissionsAsync();
     return status === 'granted';
   } catch {
@@ -99,12 +111,58 @@ export const scheduleAssignmentReminder = async ({ title, subjectName, dueDate }
   }
 };
 
-export const cancelAssignmentReminder = async (notificationId) => {
+const TIMER_NOTIFICATION_COPY = {
+  focus: {
+    title: 'Focus session completed!',
+    body: 'Your study session is finished. Take a break.',
+  },
+  shortBreak: {
+    title: 'Short break finished!',
+    body: 'Ready to get back to your study session?',
+  },
+  longBreak: {
+    title: 'Long break finished!',
+    body: 'You are recharged and ready for your next focus session.',
+  },
+};
+
+export const scheduleFocusTimerNotification = async ({ mode, endTimeMs }) => {
+  try {
+    if (!endTimeMs || endTimeMs <= Date.now() + 1000) {
+      return null;
+    }
+
+    const granted = await ensureNotificationPermission();
+    if (!granted) return null;
+
+    const copy = TIMER_NOTIFICATION_COPY[mode] || TIMER_NOTIFICATION_COPY.focus;
+
+    const id = await Notifications.scheduleNotificationAsync({
+      content: {
+        title: copy.title,
+        body: copy.body,
+        sound: true,
+        ...(Platform.OS === 'android' ? { channelId: 'classly-focus' } : {}),
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: new Date(endTimeMs),
+      },
+    });
+
+    return id;
+  } catch {
+    return null;
+  }
+};
+
+export const cancelScheduledNotification = async (notificationId) => {
   if (!notificationId) return;
   try {
     await Notifications.cancelScheduledNotificationAsync(notificationId);
   } catch {
-    // Ignore cancellation failures if notification already fired or removed
+    // Ignore cancellation failures if notification already fired or was removed
   }
 };
 
+export const cancelAssignmentReminder = cancelScheduledNotification;

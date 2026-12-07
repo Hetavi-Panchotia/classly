@@ -15,6 +15,7 @@ import {
 
 import { colors } from './src/theme';
 import { AuthProvider } from './src/context/AuthContext';
+import { FocusTimerProvider } from './src/context/FocusTimerContext';
 import { AppNavigator } from './src/navigation/AppNavigator';
 
 // Keep native splash screen visible until Manrope fonts are loaded
@@ -53,8 +54,10 @@ export default function App() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <AuthProvider onSessionCleared={() => queryClient.clear()}>
-            <StatusBar style="dark" backgroundColor={colors.background} />
-            <AppNavigator />
+            <FocusTimerProvider>
+              <StatusBar style="dark" backgroundColor={colors.background} />
+              <AppNavigator />
+            </FocusTimerProvider>
           </AuthProvider>
         </QueryClientProvider>
       </SafeAreaProvider>
