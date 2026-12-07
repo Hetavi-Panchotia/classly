@@ -45,6 +45,7 @@ export const useUpdateAssignment = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ASSIGNMENTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['rewards'] });
     },
   });
 };
@@ -54,11 +55,12 @@ export const useToggleAssignmentComplete = () => {
   return useMutation({
     mutationFn: async (id) => {
       const { data } = await api.patch(`/api/assignments/${id}/complete`);
-      return data?.data?.assignment || data;
+      return data?.data || data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ASSIGNMENTS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['rewards'] });
     },
   });
 };

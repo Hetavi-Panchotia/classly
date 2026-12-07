@@ -374,18 +374,37 @@ export const AssignmentsScreen = () => {
 
   const handleToggleComplete = async (item) => {
     try {
-      const updated = await toggleMutation.mutateAsync(item._id);
+      const res = await toggleMutation.mutateAsync(item._id);
+      const updated = res?.assignment || res;
+      const reward = res?.reward;
+
       if (updated?.status === 'Completed' && item.notificationId) {
         await cancelAssignmentReminder(item.notificationId);
       }
       if (detailAssignment?._id === item._id) {
         setDetailAssignment(updated);
       }
-      showFeedback(
-        updated?.status === 'Completed'
-          ? 'Marked as completed'
-          : 'Assignment reopened'
-      );
+
+      if (updated?.status === 'Completed') {
+        if (reward?.awarded && reward?.xpEarned > 0) {
+          showFeedback(`+${reward.xpEarned} XP earned!`);
+
+          if (
+            Array.isArray(reward.newlyUnlockedBadges) &&
+            reward.newlyUnlockedBadges.length > 0
+          ) {
+            const badgeNames = reward.newlyUnlockedBadges.map((b) => b.name).join(', ');
+            Alert.alert(
+              'Badge Unlocked!',
+              `You earned +${reward.xpEarned} XP and unlocked: ${badgeNames}!`
+            );
+          }
+        } else {
+          showFeedback('Marked as completed');
+        }
+      } else {
+        showFeedback('Assignment reopened');
+      }
     } catch (err) {
       Alert.alert('Update Failed', getApiErrorMessage(err, 'Could not update status.'));
     }

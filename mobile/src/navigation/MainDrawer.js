@@ -10,6 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { MainTabs } from './MainTabs';
 import ShareAssignmentsScreen from '../screens/ShareAssignmentsScreen';
 import FocusTimerScreen from '../screens/FocusTimerScreen';
+import RewardsScreen from '../screens/RewardsScreen';
 import { AuthContext } from '../context/AuthContext';
 import { colors, spacing, typography, radius, fontFamilies } from '../theme';
 
@@ -125,6 +126,12 @@ const CustomDrawerContent = (props) => {
           focused={activeRouteName === 'FocusTimer'}
           onPress={() => navigateTo('FocusTimer')}
         />
+        <DrawerItemButton
+          label="Points & Rewards"
+          iconName={activeRouteName === 'Rewards' ? 'trophy' : 'trophy-outline'}
+          focused={activeRouteName === 'Rewards'}
+          onPress={() => navigateTo('Rewards')}
+        />
       </DrawerContentScrollView>
 
       <View style={styles.drawerFooter}>
@@ -150,6 +157,7 @@ export const MainDrawer = () => (
     <Drawer.Screen name="MainTabs" component={MainTabs} />
     <Drawer.Screen name="ShareAssignments" component={ShareAssignmentsScreen} />
     <Drawer.Screen name="FocusTimer" component={FocusTimerScreen} />
+    <Drawer.Screen name="Rewards" component={RewardsScreen} />
   </Drawer.Navigator>
 );
 
