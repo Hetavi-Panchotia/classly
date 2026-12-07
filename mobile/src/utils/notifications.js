@@ -85,17 +85,17 @@ export const scheduleAssignmentReminder = async ({ title, subjectName, dueDate }
         title: `Upcoming Deadline: ${title}`,
         body: subjectName
           ? `${subjectName} assignment is due ${due.toLocaleString('en-US', {
-              month: 'short',
-              day: 'numeric',
-              hour: 'numeric',
-              minute: '2-digit',
-            })}.`
+            month: 'short',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+          })}.`
           : `Due ${due.toLocaleString('en-US', {
-              month: 'short',
-              day: 'numeric',
-              hour: 'numeric',
-              minute: '2-digit',
-            })}.`,
+            month: 'short',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+          })}.`,
         sound: true,
         ...(Platform.OS === 'android' ? { channelId: 'classly-deadlines' } : {}),
       },
