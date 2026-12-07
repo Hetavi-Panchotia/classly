@@ -28,6 +28,26 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    xp: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    unlockedBadges: {
+      type: [
+        {
+          id: {
+            type: String,
+            required: true,
+          },
+          unlockedAt: {
+            type: Date,
+            required: true,
+          },
+        },
+      ],
+      default: [],
+    },
   },
   {
     timestamps: true,

@@ -1,6 +1,7 @@
 const Assignment = require('../models/Assignment');
 const Subject = require('../models/Subject');
 const { successResponse, errorResponse } = require('../utils/apiResponse');
+const { awardAssignmentCompletionXp } = require('../utils/rewardsService');
 
 /**
  * @desc    Get all assignments for the authenticated user
@@ -141,6 +142,8 @@ const updateAssignment = async (req, res, next) => {
       return errorResponse(res, 404, 'Assignment not found or unauthorized');
     }
 
+    const previousStatus = assignment.status;
+
     // If subjectId is changing, verify the new subject belongs to the user
     if (subjectId && subjectId.toString() !== assignment.subjectId.toString()) {
       const subject = await Subject.findOne({
@@ -183,8 +186,18 @@ const updateAssignment = async (req, res, next) => {
     const updatedAssignment = await assignment.save();
     const populated = await updatedAssignment.populate('subjectId', 'subjectName subjectCode color');
 
+    let reward = null;
+    if (previousStatus !== 'Completed' && updatedAssignment.status === 'Completed') {
+      reward = await awardAssignmentCompletionXp({
+        userId: req.user._id,
+        assignment: populated,
+        completedAt: updatedAssignment.completedAt || new Date(),
+      });
+    }
+
     return successResponse(res, 200, 'Assignment updated successfully', {
       assignment: populated,
+      ...(reward ? { reward } : {}),
     });
   } catch (error) {
     next(error);
@@ -198,34 +211,79 @@ const updateAssignment = async (req, res, next) => {
  */
 const toggleComplete = async (req, res, next) => {
   try {
-    const assignment = await Assignment.findOne({
+    const existing = await Assignment.findOne({
       _id: req.params.id,
       userId: req.user._id, // Enforce strict ownership
     });
 
-    if (!assignment) {
+    if (!existing) {
       return errorResponse(res, 404, 'Assignment not found or unauthorized');
     }
 
-    if (assignment.status === 'Completed') {
-      // Reopen assignment
-      const isPastDue = new Date(assignment.dueDate) < new Date();
-      assignment.status = isPastDue ? 'Overdue' : 'Pending';
-      assignment.completedAt = null;
-    } else {
-      // Mark as completed
-      assignment.status = 'Completed';
-      assignment.completedAt = new Date();
+    if (existing.status === 'Completed') {
+      // Reopen assignment without modifying previously earned XP
+      const isPastDue = new Date(existing.dueDate) < new Date();
+      existing.status = isPastDue ? 'Overdue' : 'Pending';
+      existing.completedAt = null;
+
+      const saved = await existing.save();
+      const populated = await saved.populate('subjectId', 'subjectName subjectCode color');
+
+      return successResponse(
+        res,
+        200,
+        `Assignment marked as ${saved.status.toLowerCase()}`,
+        {
+          assignment: populated,
+          reward: { awarded: false, reason: 'reopened', xpEarned: 0, newlyUnlockedBadges: [] },
+        }
+      );
     }
 
-    const saved = await assignment.save();
-    const populated = await saved.populate('subjectId', 'subjectName subjectCode color');
+    // Atomically transition uncompleted assignment to Completed to avoid concurrent awards
+    const completedAt = new Date();
+    const updated = await Assignment.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        userId: req.user._id,
+        status: { $ne: 'Completed' },
+      },
+      {
+        $set: {
+          status: 'Completed',
+          completedAt,
+        },
+      },
+      { new: true }
+    ).populate('subjectId', 'subjectName subjectCode color');
+
+    if (!updated) {
+      // Another concurrent request completed the assignment first
+      const current = await Assignment.findOne({
+        _id: req.params.id,
+        userId: req.user._id,
+      }).populate('subjectId', 'subjectName subjectCode color');
+
+      return successResponse(res, 200, 'Assignment marked as completed', {
+        assignment: current,
+        reward: { awarded: false, reason: 'already_completed', xpEarned: 0, newlyUnlockedBadges: [] },
+      });
+    }
+
+    const reward = await awardAssignmentCompletionXp({
+      userId: req.user._id,
+      assignment: updated,
+      completedAt,
+    });
 
     return successResponse(
       res,
       200,
-      `Assignment marked as ${saved.status.toLowerCase()}`,
-      { assignment: populated }
+      `Assignment marked as ${updated.status.toLowerCase()}`,
+      {
+        assignment: updated,
+        reward,
+      }
     );
   } catch (error) {
     next(error);

@@ -11,7 +11,8 @@
     "test:subjects": "node test-subjects.js",
     "test:assignments": "node test-assignments.js",
     "test:attendance": "node test-attendance-dashboard.js",
-    "test": "node test-health.js && node test-auth.js && node test-subjects.js && node test-assignments.js && node test-attendance-dashboard.js"
+    "test:rewards": "node test-rewards.js",
+    "test": "node test-health.js && node test-auth.js && node test-subjects.js && node test-assignments.js && node test-attendance-dashboard.js && node test-rewards.js"
   },
   "keywords": [
     "classly",
