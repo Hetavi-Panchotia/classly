@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SplashScreen from '../screens/SplashScreen';
 import { AuthStack } from './AuthStack';
-import { MainTabs } from './MainTabs';
+import { MainDrawer } from './MainDrawer';
 import { AuthContext } from '../context/AuthContext';
 
 const Stack = createNativeStackNavigator();
@@ -25,7 +25,7 @@ export const RootNavigator = () => {
           )}
         </Stack.Screen>
       ) : isAuthenticated ? (
-        <Stack.Screen name="Main" component={MainTabs} />
+        <Stack.Screen name="Main" component={MainDrawer} />
       ) : (
         <Stack.Screen name="Auth" component={AuthStack} />
       )}

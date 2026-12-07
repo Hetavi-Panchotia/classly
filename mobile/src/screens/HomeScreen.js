@@ -132,6 +132,16 @@ export const HomeScreen = () => {
       >
         {/* Header Greeting & Profile Avatar */}
         <View style={styles.headerRow}>
+          <Pressable
+            onPress={() => navigation.getParent()?.openDrawer?.()}
+            style={styles.menuButton}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Open navigation drawer"
+          >
+            <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
+          </Pressable>
+
           <View style={styles.greetingContainer}>
             <Text style={styles.dateText}>
               {greeting.date ||
@@ -454,6 +464,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: spacing.base,
+  },
+  menuButton: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.input,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.md,
   },
   greetingContainer: {
     flex: 1,
